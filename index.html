@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Nuestro Amor</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+height:100vh;
+overflow:hidden;
+}
+
+.login,.app{
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+height:100vh;
+text-align:center;
+}
+
+input,button,textarea{
+padding:10px;
+margin:8px;
+border-radius:10px;
+border:none;
+width:80%;
+max-width:300px;
+}
+
+button{
+background:#ff4d6d;
+color:white;
+font-weight:bold;
+}
+
+.hidden{display:none;}
+
+h1{color:white;}
+
+.section{
+background:white;
+padding:15px;
+border-radius:15px;
+margin:10px;
+width:90%;
+max-width:400px;
+}
+
+img{
+width:100%;
+border-radius:10px;
+margin-top:10px;
+}
+
+.heart{
+position:absolute;
+color:red;
+font-size:20px;
+animation:float 2s linear forwards;
+}
+
+@keyframes float{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-150px);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="login" id="login">
+<h1>Solo quien ama de verdad puede entrar 🤍</h1>
+<input id="user" placeholder="Usuario">
+<input id="pass" type="password" placeholder="Contraseña">
+<button onclick="entrar()">Entrar</button>
+</div>
+
+<div class="app hidden" id="app">
+
+<h1>Bienvenida mi amor 🥹❤️</h1>
+
+<div class="section">
+<h3>📸 Nuestras fotos</h3>
+<input type="file" id="foto">
+<img id="preview">
+</div>
+
+<div class="section">
+<h3>📝 Carta</h3>
+<textarea id="mensaje" placeholder="Escribe algo bonito"></textarea>
+<button onclick="guardar()">Guardar</button>
+<div id="lista"></div>
+</div>
+
+<div class="section">
+<h3>⏳ Nuestro tiempo</h3>
+<p id="contador"></p>
+</div>
+
+</div>
+
+<script>
+const usuario="miamor";
+const clave="9meses";
+
+function entrar(){
+if(user.value==usuario && pass.value==clave){
+login.classList.add("hidden");
+app.classList.remove("hidden");
+}else{
+alert("Datos incorrectos 😢");
+}
+}
+
+// contador
+const inicio=new Date("2025-05-15");
+setInterval(()=>{
+let hoy=new Date();
+let dias=Math.floor((hoy-inicio)/86400000);
+contador.innerText="Llevamos "+dias+" días amándonos 💕";
+},1000);
+
+// fotos
+foto.onchange=e=>{
+preview.src=URL.createObjectURL(e.target.files[0]);
+};
+
+// guardar cartas
+function guardar(){
+let txt=mensaje.value;
+if(!txt)return;
+let arr=JSON.parse(localStorage.getItem("cartas")||"[]");
+arr.push(txt);
+localStorage.setItem("cartas",JSON.stringify(arr));
+mostrar();
+mensaje.value="";
+}
+
+function mostrar(){
+let arr=JSON.parse(localStorage.getItem("cartas")||"[]");
+lista.innerHTML="";
+arr.forEach(t=>{
+lista.innerHTML+="<p>💗 "+t+"</p>";
+});
+}
+mostrar();
+
+// corazones
+document.body.addEventListener("click",e=>{
+let h=document.createElement("div");
+h.className="heart";
+h.style.left=e.clientX+"px";
+h.style.top=e.clientY+"px";
+h.innerText="❤️";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),2000);
+});
+</script>
+
+</body>
+</html>
