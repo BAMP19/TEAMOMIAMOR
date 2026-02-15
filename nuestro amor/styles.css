@@ -1,0 +1,109 @@
+/* ===== RESET & BASE ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Quicksand', sans-serif;
+  background: linear-gradient(135deg, #fce4ec 0%, #e8d5f5 50%, #fce4ec 100%);
+  min-height: 100vh;
+  color: #4a3347;
+  overflow-x: hidden;
+}
+
+.hidden { display: none !important; }
+
+/* ===== LOGIN ===== */
+.login-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.login-card {
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(20px);
+  border-radius: 24px;
+  padding: 40px 32px;
+  max-width: 380px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 8px 32px rgba(214,51,132,0.15);
+}
+
+.login-title {
+  font-family: 'Dancing Script', cursive;
+  font-size: 2.5rem;
+  color: #d63384;
+}
+
+.login-error { color:#e84393;margin-top:10px }
+
+/* NAV */
+.nav {
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  padding:16px;
+  position:sticky;
+  top:0;
+  background:#fde7f0;
+}
+
+.nav-link {
+  padding:10px 18px;
+  border-radius:20px;
+  border:none;
+  background:white;
+  cursor:pointer;
+}
+
+.nav-link.active {
+  background:#d63384;
+  color:white;
+}
+
+/* SECTIONS */
+.section { display:none }
+.section.active { display:block }
+
+/* MODAL */
+.modal {
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.6);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.modal-content {
+  background:white;
+  border-radius:20px;
+  max-width:500px;
+  width:100%;
+}
+
+.modal-close {
+  position:absolute;
+  top:12px;
+  right:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* FLOATING */
+.floating-hearts,
+.interactive-layer {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+}
+
+.float-heart { position:absolute; bottom:-40px }
+
+/* RESPONSIVE */
+@media(max-width:480px){
+  .login-title{font-size:2rem}
+}
